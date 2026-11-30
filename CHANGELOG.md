@@ -2,9 +2,17 @@
 
 ## Unreleased
 
+## v14.0.4 (Fix release)
+
+You can find [how to update to the latest version](https://prototype-kit.service.gov.uk/update-to-latest-version/) in our documentation.
+
 ### Fixes
 
-- [2769: Prevent path traversal and session tampering from URLs](https://github.com/alphagov/govuk-prototype-kit/pull/2769) – Thanks @elken for reporting the issue.
+#### Prevent traversal and session tampering from URLs
+
+We've fixed a vulnerability that allowed path traversing and session tampering using the prototype's URLs.
+
+- [2769: Release 14.0.4](https://github.com/alphagov/govuk-prototype-kit/pull/2769) – Thanks @elken for reporting the issue.
 
 ## v14.0.3 (Fix release)
 
