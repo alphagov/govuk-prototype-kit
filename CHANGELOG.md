@@ -4,6 +4,7 @@
 
 ### Fixes
 
+- [2770: Prevent path traversal and session tampering from URLs](https://github.com/alphagov/govuk-prototype-kit/pull/2770) – Thanks @elken for reporting the issue.
 - [Fix vulns for axios, baseline-browser-mapping, brace-expansion, @parcel/watcher, browserslist, engine.io, joi, js-yaml, proxy-addr, source-map-js](https://github.com/alphagov/govuk-prototype-kit/pull/2735)
 
 ## 13.20.5
