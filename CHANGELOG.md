@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Dependency updates
+
+- [2779: Update body-parser, cross-spawn, engine.io, follow-redirects, qs, and other dependencies](https://github.com/alphagov/govuk-prototype-kit/pull/2779)
+
 ## v13.20.6 (Fix release)
 
 You can find [how to update to the latest version](https://prototype-kit.service.gov.uk/update-to-latest-version/) in our documentation.
