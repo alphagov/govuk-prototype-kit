@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### Fixes
+
+#### Prevent further traversal and session tampering from URLs
+
+We've further fixed the vulnerability that allowed path traversing and session tampering using the prototype's URLs.
+
+- [2780: Release 14.0.5](https://github.com/alphagov/govuk-prototype-kit/pull/2780) – Thanks @chrishylanduk for reporting the issue.
+
+### Dependency updates
+
+- [2771: Bump cross-spawn from 7.0.6 to 7.1.2](https://github.com/alphagov/govuk-prototype-kit/pull/2771)
+- [2775: Bump csrf-csrf from 4.0.3 to 4.1.0](https://github.com/alphagov/govuk-prototype-kit/pull/2775)
+- [2776: Bump semver from 7.8.5 to 7.8.6](https://github.com/alphagov/govuk-prototype-kit/pull/2776)
+- [2777: Bump sass from 1.106.1 to 1.108.2](https://github.com/alphagov/govuk-prototype-kit/pull/2777)
+
 ## v14.0.4 (Fix release)
 
 You can find [how to update to the latest version](https://prototype-kit.service.gov.uk/update-to-latest-version/) in our documentation.
