@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## v14.0.5 (Fix release)
+
+You can find [how to update to the latest version](https://prototype-kit.service.gov.uk/update-to-latest-version/) in our documentation.
+
 ### Fixes
 
 #### Prevent further traversal and session tampering from URLs
