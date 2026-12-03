@@ -147,7 +147,7 @@ You can now use [`pkg:` URLs](https://sass-lang.com/blog/announcing-pkg-importer
 
 ## v13.20.7 (Fix release)
 
-You can find [how to update to the latest version](https://prototype-kit.service.gov.uk/update-to-latest-version/) in our documentation.
+To install this version, [navigate to your prototype's folder in a terminal](https://prototype-kit.service.gov.uk/install/create-a-prototype/#navigate-to-your-prototype-folder) and run `npm install govuk-prototype-kit@13.20.7`.
 
 ### Fixes
 
@@ -163,7 +163,7 @@ We've further fixed the vulnerability that allowed path traversing and session t
 
 ## v13.20.6 (Fix release)
 
-You can find [how to update to the latest version](https://prototype-kit.service.gov.uk/update-to-latest-version/) in our documentation.
+To install this version, [navigate to your prototype's folder in a terminal](https://prototype-kit.service.gov.uk/install/create-a-prototype/#navigate-to-your-prototype-folder) and run `npm install govuk-prototype-kit@13.20.6`.
 
 ### Fixes
 
