@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Fixes
+
+#### Prevent further traversal and session tampering from URLs
+
+We've further fixed the vulnerability that allowed path traversing and session tampering using the prototype's URLs.
+
+- [2781: Release 13.20.7](https://github.com/alphagov/govuk-prototype-kit/pull/2781) – Thanks @chrishylanduk for reporting the issue.
+
 ### Dependency updates
 
 - [2779: Update body-parser, cross-spawn, engine.io, follow-redirects, qs, and other dependencies](https://github.com/alphagov/govuk-prototype-kit/pull/2779)
