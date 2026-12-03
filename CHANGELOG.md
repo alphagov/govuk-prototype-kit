@@ -6,13 +6,13 @@
 
 You can find [how to update to the latest version](https://prototype-kit.service.gov.uk/update-to-latest-version/) in our documentation.
 
-### Fixes
+### Fixes
 
 #### Prevent further traversal and session tampering from URLs
 
 We've further fixed the vulnerability that allowed path traversing and session tampering using the prototype's URLs.
 
-- [2780: Release 14.0.5](https://github.com/alphagov/govuk-prototype-kit/pull/2780) – Thanks @chrishylanduk for reporting the issue.
+- [2782: Release 14.0.5](https://github.com/alphagov/govuk-prototype-kit/pull/2782) – Thanks @chrishylanduk for reporting the issue.
 
 ### Dependency updates
 
@@ -144,6 +144,37 @@ You can now use [`pkg:` URLs](https://sass-lang.com/blog/announcing-pkg-importer
 - [#2614: Bump fs-extra from 11.2.0 to 11.4.0](https://github.com/alphagov/govuk-prototype-kit/pull/2614)
 - [#2637: Remove ansi-colors](https://github.com/alphagov/govuk-prototype-kit/pull/2637)
 - [#2682: Update GOV.UK Frontend to version 6 in the management UI](https://github.com/alphagov/govuk-prototype-kit/pull/2682)
+
+## v13.20.7 (Fix release)
+
+You can find [how to update to the latest version](https://prototype-kit.service.gov.uk/update-to-latest-version/) in our documentation.
+
+### Fixes
+
+#### Prevent further traversal and session tampering from URLs
+
+We've further fixed the vulnerability that allowed path traversing and session tampering using the prototype's URLs.
+
+- [2781: Release 13.20.7](https://github.com/alphagov/govuk-prototype-kit/pull/2781) – Thanks @chrishylanduk for reporting the issue.
+
+### Dependency updates
+
+- [2779: Update body-parser, cross-spawn, engine.io, follow-redirects, qs, and other dependencies](https://github.com/alphagov/govuk-prototype-kit/pull/2779)
+
+## v13.20.6 (Fix release)
+
+You can find [how to update to the latest version](https://prototype-kit.service.gov.uk/update-to-latest-version/) in our documentation.
+
+### Fixes
+
+- [2770: Prevent path traversal and session tampering from URLs](https://github.com/alphagov/govuk-prototype-kit/pull/2770) – Thanks @elken for reporting the issue.
+- [Fix vulns for axios, baseline-browser-mapping, brace-expansion, @parcel/watcher, browserslist, engine.io, joi, js-yaml, proxy-addr, source-map-js](https://github.com/alphagov/govuk-prototype-kit/pull/2735)
+
+## 13.20.5
+
+### Fixes
+
+- [#2650: [13.x] Fix vulnerable versions of `qs`, `body-parser` and `express`](https://github.com/alphagov/govuk-prototype-kit/pull/2650)
 
 ## 13.20.4
 
