@@ -13,11 +13,12 @@ const config = require('./lib/config.js').getConfig(null, false)
 
     const port = config.port
     const proxyPort = port - 50
+    const host = config.isProduction ? '0.0.0.0' : '127.0.0.1'
 
     generateAssetsSync()
 
     if (config.isTest) {
-      server.listen((listenError) => {
+      server.listen(port, host, (listenError) => {
         if (listenError) {
           throw listenError
         }
@@ -33,13 +34,13 @@ const config = require('./lib/config.js').getConfig(null, false)
       console.log('')
 
       if (config.isProduction || !config.useBrowserSync) {
-        server.listen(port, (listenError) => {
+        server.listen(port, host, (listenError) => {
           if (listenError) {
             throw listenError
           }
         })
       } else {
-        server.listen(proxyPort, (listenError) => {
+        server.listen(proxyPort, host, (listenError) => {
           if (listenError) {
             throw listenError
           }
@@ -47,6 +48,7 @@ const config = require('./lib/config.js').getConfig(null, false)
           syncChanges.sync({
             port,
             proxyPort,
+            host,
             files: ['.tmp/public/**/*.*', 'app/views/**/*.*', 'app/assets/**/*.*', 'app/config.json']
           })
         })
