@@ -13,11 +13,12 @@ const config = require('./lib/config.js').getConfig(null, false)
 
     const port = config.port
     const proxyPort = port - 50
+    const host = config.isProduction ? '0.0.0.0' : '127.0.0.1'
 
     generateAssetsSync()
 
     if (config.isTest) {
-      server.listen()
+      server.listen(port, host)
     } else {
       if (config.isDevelopment) {
         console.log('You can manage your prototype at:')
@@ -29,12 +30,13 @@ const config = require('./lib/config.js').getConfig(null, false)
       console.log('')
 
       if (config.isProduction || !config.useBrowserSync) {
-        server.listen(port)
+        server.listen(port, host)
       } else {
-        server.listen(proxyPort, () => {
+        server.listen(proxyPort, host, () => {
           syncChanges.sync({
             port,
             proxyPort,
+            host,
             files: ['.tmp/public/**/*.*', 'app/views/**/*.*', 'app/assets/**/*.*', 'app/config.json']
           })
         })
