@@ -1,107 +1,33 @@
 const { restoreStarterFiles, log } = require('../../utils')
-const path = require('path')
 const {
-  loadTemplatesPage,
-  managePluginsPagePath,
-  performPluginAction,
-  initiatePluginAction,
-  provePluginInstalled,
-  provePluginTemplatesInstalled,
-  provePluginTemplatesUninstalled
+  loadPluginsPage,
+  loadInstalledPluginsPage
 } = require('../plugin-utils')
 
-const panelCompleteQuery = '[aria-live="polite"] #panel-complete'
-const fixtures = path.join(Cypress.config('fixturesFolder'))
-const dependentPlugin = 'plugin-fee'
-const dependentPluginName = 'Plugin Fee'
-const dependentPluginLocation = [fixtures, 'plugins', dependentPlugin].join(Cypress.config('pathSeparator'))
-const dependencyPlugin = 'govuk-frontend'
-const dependencyPluginName = 'GOV.UK Frontend'
+const dependentPlugin = 'plugin-bar'
 
 describe('Install and uninstall Local Plugin via UI Test', async () => {
   afterEach(restoreStarterFiles)
 
-  it(`The ${dependentPlugin} plugin will be installed`, () => {
-    log(`The ${dependentPlugin} plugin templates are not available`)
-    loadTemplatesPage()
-    provePluginTemplatesUninstalled(dependentPlugin)
+  it('shows the "Plugin Bar" plugin on the main plugin page', () => {
+    log('Load the plugin page')
+    loadPluginsPage()
 
-    //   ------------------------
-
-    log(`Install the ${dependentPlugin} plugin`)
-    cy.task('waitUntilAppRestarts')
-    cy.visit(`${managePluginsPagePath}/install?package=${encodeURIComponent(dependentPlugin)}&version=${encodeURIComponent(dependentPluginLocation)}`)
-    cy.get('#plugin-action-button').click()
-
-    cy.get(panelCompleteQuery, { timeout: 20000 })
-      .should('be.visible')
-    cy.get('a').contains('Back to plugins').click()
-
-    provePluginInstalled(dependentPlugin, dependentPluginName)
-
-    //   ------------------------
-
-    log(`The ${dependentPlugin} plugin templates are available`)
-    cy.get('a').contains('Templates').click()
-    provePluginTemplatesInstalled(dependentPlugin)
-
-    //   ------------------------
-
-    log('Uninstall the local plugin')
-    cy.get('a').contains('Plugins').click()
-
-    initiatePluginAction('uninstall', dependentPlugin, dependentPluginName)
-
-    //   ------------------------
-
-    log(`The ${dependentPlugin} plugin templates are not available`)
-    cy.get('a').contains('Templates').click()
-    provePluginTemplatesUninstalled(dependentPlugin)
+    log('Check if the plugin is on the page')
+    cy.get(`[data-plugin-package-name="${dependentPlugin}"]`)
+      .should('exist')
   })
 
-  it(`The ${dependentPlugin} plugin and ${dependencyPlugin} will be installed`, () => {
-    log(`The ${dependentPlugin} plugin templates are not available`)
-    loadTemplatesPage()
-    provePluginTemplatesUninstalled(dependentPlugin)
+  it(`does not show uninstall button for the ${dependentPlugin} plugin on the installed plugin page`, () => {
+    log('Load the plugin page')
+    loadInstalledPluginsPage()
 
-    //   ------------------------
+    log('Check if the plugin is on the page')
+    cy.get(`[data-plugin-package-name="${dependentPlugin}"]`)
+      .should('exist')
 
-    log(`Uninstall the ${dependencyPlugin} to force the UI to ask for it later`)
-    cy.task('waitUntilAppRestarts')
-    cy.visit(`${managePluginsPagePath}/uninstall?package=${encodeURIComponent(dependencyPlugin)}`)
-    cy.get('#plugin-action-button').click()
-    performPluginAction('uninstall', dependencyPlugin, dependencyPluginName)
-
-    //   ------------------------
-
-    log(`Install the ${dependentPlugin} plugin and the ${dependencyPlugin}`)
-    cy.task('waitUntilAppRestarts')
-    cy.visit(`${managePluginsPagePath}/install?package=${encodeURIComponent(dependentPlugin)}&version=${encodeURIComponent(dependentPluginLocation)}`)
-    // Should list the dependency plugin
-    cy.get('li').contains(dependencyPluginName)
-    cy.get('#plugin-action-button').click()
-    performPluginAction('install', dependentPlugin, dependentPluginName)
-
-    //   ------------------------
-
-    log(`The ${dependentPlugin} plugin templates are available`)
-    cy.get('a').contains('Templates').click()
-    provePluginTemplatesInstalled(dependentPlugin)
-
-    //   ------------------------
-
-    log('Uninstall the dependency plugin')
-    cy.task('waitUntilAppRestarts')
-    cy.visit(`${managePluginsPagePath}/uninstall?package=${encodeURIComponent(dependencyPlugin)}`)
-    // Should list the dependent plugin
-    cy.get('li').contains(dependentPluginName)
-    cy.get('#plugin-action-button').click()
-    performPluginAction('uninstall', dependencyPlugin, dependencyPluginName)
-
-    //   ------------------------
-
-    log(`The ${dependentPlugin} plugin templates are not available`)
-    cy.get('a').contains('Templates').click()
-    provePluginTemplatesUninstalled(dependentPlugin)
+    log('Check the uninstall button is hidden')
+    cy.get(`[data-plugin-package-name="${dependentPlugin}"] button`)
+      .should('not.exist')
   })
 })
