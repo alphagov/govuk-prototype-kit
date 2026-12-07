@@ -22,7 +22,7 @@
           In terminal, press <strong>ctrl + c</strong> to stop your prototype, then run:
         </p>
         <p>
-          <code>{{ command }}</code>
+          <code>{{ command.command }} {{ command.args | join(' ') }}</code>
         </p>
         <p>
           When you've {{ verb.status }} the plugin, restart your prototype in the terminal by typing:
