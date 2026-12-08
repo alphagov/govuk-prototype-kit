@@ -8,11 +8,12 @@
 
 A prototype started for development with `npm run dev` can now only be accessed from the machine it's running on and no longer be accessed over the network.
 
-- [2785: Prevent access to development prototype outside of user's machine](https://github.com/alphagov/govuk-prototype-kit/pull/2785) – Thanks @chrishylanduk for reporting the issue. 
+- [2785: Prevent access to development prototype outside of user's machine](https://github.com/alphagov/govuk-prototype-kit/pull/2785) – Thanks @chrishylanduk for reporting the issue.
 
 #### Other fixes
 
 - [2793: Use `spawn` to run `npm` when managing plugins](https://github.com/alphagov/govuk-prototype-kit/pull/2793)
+- [2794: Add middleware to ensure URL paths are safe](https://github.com/alphagov/govuk-prototype-kit/pull/2794) – Thanks @colinrotherham and the NHS digital service manual team for the solution.
 - [2795: Simplify plugin install/uninstall/update (mode) 404 message](https://github.com/alphagov/govuk-prototype-kit/pull/2795)
 - [2796: Do not allow installing local plugins via URL](https://github.com/alphagov/govuk-prototype-kit/pull/2796)
 - [#2798: Improve validation of user input on plugin pages](https://github.com/alphagov/govuk-prototype-kit/pull/2798)
