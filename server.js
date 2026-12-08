@@ -30,9 +30,13 @@ const sessionUtils = require('./lib/session.js')
 const plugins = require('./lib/plugins/plugins.js')
 const { pluginVersionSatisfies } = require('./lib/plugins/packages.js')
 const routesApi = require('./lib/routes/api.js')
+const { safeRoutes } = require('./lib/safe-routes.js')
 
 const app = express()
 routesApi.setApp(app)
+
+// Ensure we only serve URLs whose paths look safe to serve
+app.use(safeRoutes)
 
 // Set up configuration variables
 const releaseVersion = packageJson.version
