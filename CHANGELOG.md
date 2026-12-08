@@ -4,11 +4,10 @@
 
 ### Fixes
 
-#### Prevent access to development server from outside user's machine
+We've made fixes to the GOV.UK Prototype Kit in the following pull requests:
 
-A prototype started for development with `npm run dev` can now only be accessed from the machine it's running on and no longer be accessed over the network.
-
-- [2785: Prevent access to development prototype outside of user's machine](https://github.com/alphagov/govuk-prototype-kit/pull/2785) – Thanks @chrishylanduk for reporting the issue. 
+- [#2785: Prevent access to development prototype outside of user's machine](https://github.com/alphagov/govuk-prototype-kit/pull/2785) – Thanks @chrishylanduk for reporting the issue. 
+- [#2786: Improve validation of user input on plugin install and uninstall page](https://github.com/alphagov/govuk-prototype-kit/pull/2786)
 
 ## v14.0.5 (Fix release)
 
