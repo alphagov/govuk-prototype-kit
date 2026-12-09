@@ -10,6 +10,10 @@ A prototype started for development with `npm run dev` can now only be accessed 
 
 - [2785: Prevent access to development prototype outside of user's machine](https://github.com/alphagov/govuk-prototype-kit/pull/2785) – Thanks @chrishylanduk for reporting the issue. 
 
+#### Other fixes
+
+- [2793: Use `spawn` to run `npm` when managing plugins](https://github.com/alphagov/govuk-prototype-kit/pull/2793)
+
 ## v14.0.5 (Fix release)
 
 You can find [how to update to the latest version](https://prototype-kit.service.gov.uk/update-to-latest-version/) in our documentation.
