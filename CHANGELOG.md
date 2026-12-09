@@ -15,6 +15,7 @@ A prototype started for development with `npm run dev` can now only be accessed 
 - [2793: Use `spawn` to run `npm` when managing plugins](https://github.com/alphagov/govuk-prototype-kit/pull/2793)
 - [2795: Simplify plugin install/uninstall/update (mode) 404 message](https://github.com/alphagov/govuk-prototype-kit/pull/2795)
 - [2796: Do not allow installing local plugins via URL](https://github.com/alphagov/govuk-prototype-kit/pull/2796)
+- [#2798: Improve validation of user input on plugin pages](https://github.com/alphagov/govuk-prototype-kit/pull/2798)
 
 ## v14.0.5 (Fix release)
 

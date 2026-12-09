@@ -90,7 +90,8 @@
     "portscanner": "^2.2.0",
     "sass": "^1.108.2",
     "semver": "^7.8.6",
-    "tar-stream": "^3.3.0"
+    "tar-stream": "^3.3.0",
+    "validate-npm-package-name": "^8.0.0"
   },
   "devDependencies": {
     "cheerio": "^1.2.0",
