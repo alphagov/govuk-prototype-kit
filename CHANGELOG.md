@@ -16,6 +16,7 @@ A prototype started for development with `npm run dev` can now only be accessed 
 - [2795: Simplify plugin install/uninstall/update (mode) 404 message](https://github.com/alphagov/govuk-prototype-kit/pull/2795)
 - [2796: Do not allow installing local plugins via URL](https://github.com/alphagov/govuk-prototype-kit/pull/2796)
 - [#2798: Improve validation of user input on plugin pages](https://github.com/alphagov/govuk-prototype-kit/pull/2798)
+- [#2799: Check auto route view path ends with a forward slash](https://github.com/alphagov/govuk-prototype-kit/pull/2799)
 
 ## v14.0.5 (Fix release)
 
