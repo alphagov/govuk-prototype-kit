@@ -146,7 +146,7 @@ app.use((req, res, next) => {
   next()
 })
 
-require('./lib/manage-prototype-routes.js')
+require('./lib/manage-prototype/routes.js')
 require('./lib/plugins/plugins-routes.js')
 const { getErrorModel } = require('./lib/utils/errorModel')
 utils.addRouters(app)
