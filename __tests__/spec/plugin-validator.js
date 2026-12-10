@@ -1,33 +1,38 @@
 /* eslint-env jest */
 
-const path = require('path')
-const cliPath = path.join(__dirname, '..', '..', 'bin', 'cli')
-const { exec } = require('child_process')
+const path = require('node:path')
+const { spawnSync } = require('node:child_process')
 const { styleText } = require('node:util')
 
-function runShellCommand (fixtureDirectoryName) {
-  const fixtureProjectDirectory = path.join(__dirname, '..', 'fixtures', 'mockPlugins', fixtureDirectoryName)
-  return new Promise((resolve, reject) => {
-    const execResult = exec(`"${process.execPath}" ${cliPath} validate-plugin ${fixtureProjectDirectory}`,
-      { env: process.env, stdio: 'inherit' }, function (err, stdout, stderr) {
-        const output = {
-          stdout,
-          stderr,
-          exitCode: execResult.exitCode
-        }
+const CLI_PATH = path.join('bin', 'cli')
+const FIXTURES_DIRECTORY = path.resolve('__tests__', 'fixtures', 'mockPlugins')
 
-        if (err) {
-          resolve(output)
-        } else {
-          resolve(output)
-        }
-      })
-  })
+function getFixtureDirectory (filePath) {
+  const resolvedDirectory = path.resolve(FIXTURES_DIRECTORY, filePath)
+  // Check when the fixtures path resolves that it still is within the fixtures directory
+  if (!resolvedDirectory.startsWith(FIXTURES_DIRECTORY + path.sep)) {
+    throw new Error('Invalid fixture location')
+  }
+  return resolvedDirectory
+}
+
+function runShellCommand (fixtureDirectoryName) {
+  const result = spawnSync(
+    process.execPath,
+    [CLI_PATH, 'validate-plugin', getFixtureDirectory(fixtureDirectoryName)],
+    { encoding: 'utf8' }
+  )
+
+  return {
+    stdout: result.stdout,
+    stderr: result.stderr,
+    exitCode: result.status
+  }
 }
 
 describe('plugin-validator', () => {
-  it('should work', async () => {
-    const result = await runShellCommand('valid-plugin')
+  it('should work', () => {
+    const result = runShellCommand('valid-plugin')
 
     expect(result.stdout).toEqual(`
 Config file exists, validating contents.
@@ -38,8 +43,8 @@ ${styleText('green', 'The plugin config is valid.')}
 `)
   })
 
-  it('should return list of path errors found', async () => {
-    const result = await runShellCommand('invalid-plugin')
+  it('should return list of path errors found', () => {
+    const result = runShellCommand('invalid-plugin')
 
     expect(result.exitCode).toEqual(100)
     expect(result.stderr).toEqual(`
@@ -56,8 +61,8 @@ ${styleText('red', 'Error: The nunjucks file \'za-bar.njk\' does not exist')}
 `)
   })
 
-  it('should return list of invalid keys', async () => {
-    const result = await runShellCommand('plugin-invalid-keys')
+  it('should return list of invalid keys', () => {
+    const result = runShellCommand('plugin-invalid-keys')
 
     expect(result.exitCode).toEqual(100)
     expect(result.stderr).toEqual(`
@@ -66,8 +71,8 @@ ${styleText('red', 'Error: The following invalid keys exist in your config: scss
 `)
   })
 
-  it('should return error because config does not exist', async () => {
-    const result = await runShellCommand('plugin-no-config')
+  it('should return error because config does not exist', () => {
+    const result = runShellCommand('plugin-no-config')
 
     expect(result.exitCode).toEqual(100)
     expect(result.stderr).toEqual(`
@@ -76,8 +81,8 @@ ${styleText('red', 'Error: The plugin does not have a govuk-prototype-kit.config
 `)
   })
 
-  it('should return error because config is not a valid json', async () => {
-    const result = await runShellCommand('plugin-invalid-json')
+  it('should return error because config is not a valid json', () => {
+    const result = runShellCommand('plugin-invalid-json')
 
     expect(result.exitCode).toEqual(100)
     expect(result.stderr).toEqual(`
@@ -86,8 +91,8 @@ ${styleText('red', 'Error: Your govuk-prototype-kit.config.json file is not vali
 `)
   })
 
-  it('should return error because config is empty', async () => {
-    const result = await runShellCommand('plugin-empty-config')
+  it('should return error because config is empty', () => {
+    const result = runShellCommand('plugin-empty-config')
 
     expect(result.exitCode).toEqual(100)
     expect(result.stderr).toEqual(`
