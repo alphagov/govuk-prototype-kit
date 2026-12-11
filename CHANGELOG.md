@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Fixes
+
+#### Prevent access to development server from outside user's machine
+
+A prototype started for development with `npm run dev` can now only be accessed from the machine it's running on and no longer be accessed over the network.
+
+- [2802: Prevent access to development prototype outside of user's machine](https://github.com/alphagov/govuk-prototype-kit/pull/2802) – Thanks @chrishylanduk for reporting the issue. 
+
 ## v13.20.7 (Fix release)
 
 To install this version, [navigate to your prototype's folder in a terminal](https://prototype-kit.service.gov.uk/install/create-a-prototype/#navigate-to-your-prototype-folder) and run `npm install govuk-prototype-kit@13.20.7`.
