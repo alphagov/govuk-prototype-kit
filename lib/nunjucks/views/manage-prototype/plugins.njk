@@ -118,22 +118,25 @@
                                     <div class="govuk-button-group">
                                         {% if not plugin.installedVersion %}
                                             {{ govukButton({
+                                                href: plugin.installLink,
                                                 html: 'Install <span class="govuk-visually-hidden"> ' + plugin.name + '</span>',
-                                                attributes: { id: "install-" + plugin.packageName, formaction: plugin.installLink }
+                                                attributes: { id: "install-" + plugin.packageName  }
                                             }) }}
                                         {% endif %}
                                         {% if isInstalledPage %}
                                             {% if plugin.updateLink %}
                                                 {{ govukButton({
+                                                    href: plugin.updateLink,
                                                     html: 'Update <span class="govuk-visually-hidden"> ' + plugin.name + '</span>',
-                                                    attributes: { id: "update-" + plugin.packageName, formaction: plugin.updateLink }
+                                                    attributes: { id: "update-" + plugin.packageName }
                                                 }) }}
                                             {% endif %}
                                             {% if plugin.uninstallLink %}
                                                 {{ govukButton({
-                                                    html: 'Uninstall <span class="govuk-visually-hidden"> ' + plugin.name + '</span>',
                                                     classes: "govuk-button--secondary",
-                                                    attributes: { id: "uninstall-" + plugin.packageName, formaction: plugin.uninstallLink }
+                                                    href: plugin.uninstallLink,
+                                                    html: 'Uninstall <span class="govuk-visually-hidden"> ' + plugin.name + '</span>',
+                                                    attributes: { id: "uninstall-" + plugin.packageName }
                                                 }) }}
                                             {% endif %}
                                         {% endif %}
