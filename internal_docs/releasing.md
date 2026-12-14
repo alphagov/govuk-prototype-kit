@@ -65,8 +65,6 @@ Developers must pair on releases, so do not publish on your own. You should crea
 
 If you're publishing a pre-release, make sure the pre-release label is set correctly on the release page.
 
-Once you’ve published the release, read the documentation on [what to do after publishing a release](/docs/releasing/after-publishing-a-release.md).
-
 ## Send Slack messages to relevant channels
 
 Write a brief summary with highlights from the release then send it to the following slack channels:
