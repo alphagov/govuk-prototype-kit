@@ -59,7 +59,7 @@ function initiatePluginAction (action, plugin, pluginName, options = {}) {
 
   cy.get(`[data-plugin-package-name="${plugin}"]`)
     .scrollIntoView()
-    .find('button')
+    .find('[role="button"]')
     .contains(capitalize(action))
     .click()
 
@@ -110,7 +110,7 @@ function provePluginUpdated (plugin, pluginName) {
   provePluginInstalled(plugin, pluginName)
   cy.get(`[data-plugin-package-name="${plugin}"]`)
     .scrollIntoView()
-    .find('button')
+    .find('[role="button"]')
     .contains(capitalize('update')).should('not.exist')
 }
 
