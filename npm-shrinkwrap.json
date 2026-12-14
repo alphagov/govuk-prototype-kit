@@ -1,12 +1,12 @@
 {
   "name": "govuk-prototype-kit",
-  "version": "13.20.6",
+  "version": "13.20.8",
   "lockfileVersion": 2,
   "requires": true,
   "packages": {
     "": {
       "name": "govuk-prototype-kit",
-      "version": "13.20.6",
+      "version": "13.20.8",
       "license": "MIT",
       "dependencies": {
         "@inquirer/confirm": "^5.1.15",
