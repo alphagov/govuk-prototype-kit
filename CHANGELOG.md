@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixes
+
+- [2810: Prevent session polution](https://github.com/alphagov/govuk-prototype-kit/pull/2810)
+
 ## v14.0.6 (Fix release)
 
 You can find [how to update to the latest version](https://prototype-kit.service.gov.uk/update-to-latest-version/) in our documentation.
