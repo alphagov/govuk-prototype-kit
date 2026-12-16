@@ -1,7 +1,6 @@
 // core dependencies
 const fsp = require('fs').promises
 const path = require('path')
-const url = require('url')
 
 // npm dependencies
 const cookieParser = require('cookie-parser')
@@ -31,6 +30,7 @@ const plugins = require('./lib/plugins/plugins.js')
 const { pluginVersionSatisfies } = require('./lib/plugins/packages.js')
 const routesApi = require('./lib/routes/api.js')
 const { safeRoutes } = require('./lib/safe-routes.js')
+const autoRoutes = require('./lib/auto-routes')
 
 const app = express()
 routesApi.setApp(app)
@@ -155,30 +155,8 @@ require('./lib/plugins/plugins-routes.js')
 const { getErrorModel } = require('./lib/utils/errorModel')
 utils.addRouters(app)
 
-// Strip .html, .htm and .njk if provided
-app.get(/\.(html|htm|njk)$/i, (req, res) => {
-  let path = req.path
-  const parts = path.split('.')
-  parts.pop()
-  path = parts.join('.')
-  res.redirect(path)
-})
-
-// Auto render any view that exists
-
-// App folder routes get priority
-app.get(/^([^.]+)$/, async (req, res, next) => {
-  await utils.matchRoutes(req, res, next)
-})
-
-// Redirect all POSTs to GETs - this allows users to use POST for autoStoreData
-app.post(/^\/([^.]+)$/, (req, res) => {
-  res.redirect(url.format({
-    pathname: '/' + req.params[0],
-    query: req.query
-  })
-  )
-})
+// Render pages dynamically based on custom views that exist in app views directory
+autoRoutes(app)
 
 // redirect old local docs to the docs site
 app.get('/docs/tutorials-and-examples', (req, res) => {
