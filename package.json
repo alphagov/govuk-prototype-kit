@@ -88,7 +88,7 @@
     "nodemon": "^3.1.14",
     "nunjucks": "^3.2.4",
     "portscanner": "^2.2.0",
-    "sass": "^1.108.2",
+    "sass": "^2.3.0",
     "semver": "^7.8.6",
     "tar-stream": "^3.3.0",
     "validate-npm-package-name": "^8.0.0"
